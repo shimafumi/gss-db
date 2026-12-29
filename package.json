@@ -1,0 +1,33 @@
+{
+  "name": "gss-db",
+  "version": "0.7.1",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shimafumi/gss-db.git"
+  },
+  "description": "Google Apps Script でスプレッドシートを DB にするフレームワーク。ソースを使う側の src/gssdb/ に写して使う（GAS のライブラリにしない）",
+  "bin": {
+    "gss-db": "bin/gss-db.js"
+  },
+  "files": [
+    "src/gssdb",
+    "testing",
+    "bin",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\" \"examples/*/test/**/*.test.js\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "bench:build": "node bench/build.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/google-apps-script": "2.0.18",
+    "typescript": "7.0.2"
+  }
+}

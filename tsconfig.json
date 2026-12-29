@@ -1,0 +1,18 @@
+{
+  // 型のチェックだけに使う（npm run typecheck）。ビルドはしない（使う側に写して push するのは src/gssdb/ のまま）。
+  // src/ は import / export の無いスクリプトなので、tsc でも GAS と同じく 1 つのグローバルスコープとして扱われる。
+  // 使う側の tsconfig（strict なし）でも同じくエラー 0 件になるよう、strict は付けない。
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "types": ["google-apps-script"],
+    "skipLibCheck": true
+  },
+  // examples/ のサンプルと bench/ の計測の関数も、使う側と同じく src/ と 1 つのスコープとしてチェックする
+  // （bench/build/ は写したものなので入れない）
+  "include": ["src/**/*.js", "examples/*/src/**/*.js", "bench/*.js"]
+}
